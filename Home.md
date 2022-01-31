@@ -19,7 +19,7 @@ In any game, objects are rendered in a particular order. We usually want objects
 2. Order in Layer
 3. Distance to Camera (Z transform)
 
-The "Sorting Layer" and "Order in Layer" are properties available on the `SpriteRenderer` component. However, for this particular game, we used a 3D object for the background and foreground elements because it was a much easier solution to create the parallax and scrolling animation. For this reason, we don't have access to those properties, and thus we must use the third option.
+The "Sorting Layer" and "Order in Layer" are properties available on the `SpriteRenderer` component. However, for this particular game, we used a 3D object for the background and foreground elements because it was a much easier solution to create the parallax and scrolling animation. For this reason, we don't have access to those properties, so we must use the third option.
 
 Change the z-axis position on the `Transform` component for each of your objects to set the render order, with the largest value being rendered first. I set my background to 0, the ground to -1, and the player/bird to -2. It's important the player is rendered last so it always displays on top of everything.
 
