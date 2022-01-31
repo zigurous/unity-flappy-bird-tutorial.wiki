@@ -64,8 +64,6 @@ private void Update()
 }
 ```
 
-And that's it!
-
 ---
 
 ### Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'
