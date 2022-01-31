@@ -6,10 +6,16 @@
 
 ## FAQs
 
-- [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [Why not use a rigidbody for movement?](#why-not-use-a-rigidbody-for-movement)
+- [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
 - [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
+
+---
+
+### Why not use a rigidbody for movement?
+
+Using a rigidbody for the player/bird is a perfectly fine solution. I chose not to use one for this game because I found it much easier to get the physics to feel the way I want with my own simple code. When you use a rigidbody, you are letting the object be controlled by the physics simulation which means you don't always have direct control over the result. Sometimes this makes it hard to get objects to feel a particular way, especially for arcade-like games that have unrealistic physics.
 
 ---
 
@@ -26,12 +32,6 @@ The "Sorting Layer" and "Order in Layer" are properties available on the `Sprite
 Change the z-axis position on the `Transform` component for each of your objects to set the render order, with the largest value being rendered first. I set my background to 0, the ground to -1, and the player/bird to -2. It's important the player is rendered last so it always displays on top of everything.
 
 You can read more about 2D sorting here: https://docs.unity3d.com/Manual/2DSorting.html
-
----
-
-### Why not use a rigidbody for movement?
-
-Using a rigidbody for the player/bird is a perfectly fine solution. I chose not to use one for this game because I found it much easier to get the physics to feel the way I want with my own simple code. When you use a rigidbody, you are letting the object be controlled by the physics simulation which means you don't always have direct control over the result. Sometimes this makes it hard to get objects to feel a particular way, especially for arcade-like games that have unrealistic physics.
 
 ---
 
