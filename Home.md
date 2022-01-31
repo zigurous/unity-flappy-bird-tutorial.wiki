@@ -9,6 +9,7 @@
 - [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [Why not use a rigidbody for movement?](#why-not-use-a-rigidbody-for-movement)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
+- [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
 
 ---
 
@@ -45,3 +46,41 @@ Pipes[] pipes = FindObjectsOfType<Pipes>();
 The error is easily caused if you use the singular version of the function `FindObjectOfType` rather than the plural version `FindObjectsOfType`. By using the plural version, it returns an array of pipes `Pipes[]` whereas the singular version returns one instance of `Pipes`, hence the error trying to convert between the two. Make sure to use the plural version of the function.
 
 I think part of the confusion stems from "pipes" already being a plural word, even if we have a single instance of it. The `Pipes` script represent a single group of pipes, but there are multiple groups within the scene, thus we get an array of them.
+
+---
+
+### Error: IndexOutOfRangeException: Index was outside the bounds of the array
+
+This error occurs when you try to access an element of an array with an invalid index. For this particular game, this error is usually caused by the sprite animation code in the `Player.cs` script:
+
+```csharp
+private void AnimateSprite()
+{
+    spriteIndex++;
+
+    if (spriteIndex >= sprites.Length) {
+        spriteIndex = 0;
+    }
+
+    spriteRenderer.sprite = sprites[spriteIndex];
+}
+```
+
+This code cycles through the array of sprites and updates the renderer to use the sprite at the current index. The only way the error is caused in this situation is if the `sprites` array has a length of zero. Make sure you have assigned the relevant sprites to the array within the Unity editor. If you do not need your player/bird to be animated, you should still add your single sprite to the array, or the animation code can be removed entirely.
+
+Something else we can do to ensure the error is never caused is to add a couple safeguards before accessing the array of sprites. This is a good practice and something I should have done in the video.
+
+```csharp
+private void AnimateSprite()
+{
+    spriteIndex++;
+
+    if (spriteIndex >= sprites.Length) {
+        spriteIndex = 0;
+    }
+
+    if (spriteIndex < sprites.Length && spriteIndex >= 0) {
+        spriteRenderer.sprite = sprites[spriteIndex];
+    }
+}
+```
