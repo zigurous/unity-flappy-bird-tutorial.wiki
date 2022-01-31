@@ -8,6 +8,7 @@
 
 - [Why not use a rigidbody for movement?](#why-not-use-a-rigidbody-for-movement)
 - [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
+- [How do I tilt the bird up and down?](#how-do-i-tilt-the-bird-up-and-down)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
 - [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
 
@@ -32,6 +33,38 @@ The "Sorting Layer" and "Order in Layer" are properties available on the `Sprite
 Change the z-axis position on the `Transform` component for each of your objects to set the render order, with the largest value being rendered first. I set my background to 0, the ground to -1, and the player/bird to -2. It's important the player is rendered last so it always displays on top of everything.
 
 You can read more about 2D sorting here: https://docs.unity3d.com/Manual/2DSorting.html
+
+---
+
+### How do I tilt the bird up and down?
+
+I am actually disappointed I did not include this in the video because the solution is pretty simple, requiring only a few lines of code. We'll need to modify the `Player.cs` script.
+
+First, let's add a new variable to customize how much the bird tilts:
+
+```csharp
+public class Player : MonoBehaviour
+{
+    //...
+
+    public float tilt = 5f;
+}
+```
+
+Then, we just need to change the bird's rotation based on the current direction. We'll do this at the bottom of the `Update` function:
+
+```csharp
+private void Update()
+{
+    //...
+
+    Vector3 rotation = transform.eulerAngles;
+    rotation.z = direction.y * tilt;
+    transform.eulerAngles = rotation;
+}
+```
+
+And that's it!
 
 ---
 
