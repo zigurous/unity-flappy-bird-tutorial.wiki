@@ -6,7 +6,24 @@
 
 ## FAQs
 
+- [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
+
+---
+
+### How do I fix objects displaying behind the background?
+
+In any game, objects are rendered in a particular order. We usually want objects farthest from the camera, such as the background, to be rendered first, thus all other objects are rendered on top of it. There are 3 common ways to change the render order of objects, with the following priority:
+
+1. Sorting Layer
+2. Order in Layer
+3. Distance to Camera (Z transform)
+
+The "Sorting Layer" and "Order in Layer" are properties available on the `SpriteRenderer` component. However, for this particular game, we used a 3D object for the background and foreground elements because it was a much easier solution to create the parallax and scrolling animation. For this reason, we don't have access to those properties, and thus we must use the third option.
+
+Change the z-axis position on the `Transform` component for each of your objects to set the render order, with the largest value being rendered first. I set my background to 0, the ground to -1, and the player/bird to -2. It's important the player is rendered last so it always displays on top of everything.
+
+You can read more about 2D sorting here: https://docs.unity3d.com/Manual/2DSorting.html
 
 ---
 
