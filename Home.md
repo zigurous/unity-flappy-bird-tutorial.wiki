@@ -9,6 +9,7 @@
 - [Why not use a rigidbody for movement?](#why-not-use-a-rigidbody-for-movement)
 - [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [How do I tilt the bird up and down?](#how-do-i-tilt-the-bird-up-and-down)
+- [How can I add more variance to the pipes spawn position?](#how-can-i-add-more-variance-to-the-pipes-spawn-position)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
 - [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
 
@@ -61,6 +62,41 @@ private void Update()
     Vector3 rotation = transform.eulerAngles;
     rotation.z = direction.y * tilt;
     transform.eulerAngles = rotation;
+}
+```
+
+---
+
+### How can I add more variance to the pipes spawn position?
+
+In the tutorial we spawn the pipes a random distance away from the center within a given range. The problem with random is...well it's random. You could theoretically get the same value over and over. Although this is random, it might not _feel_ random. There are a couple different ways we could handle this differently, but a simple way is to check the position of the previous pipes and always spawn the new ones in the opposite direction. This can make it _feel_ more variable, even though technically it's less random.
+
+First, let's add a new variable to our `Spawner.cs` script to set a minimum variance value. This will ensure the pipes always spawn at least the given amount away from the center.
+
+```csharp
+public float minVariance = 0.5f;
+```
+
+We also need a new variable to keep track of the position of the previously spawned pipes.
+
+```csharp
+private Vector3 previousPosition;
+```
+
+Finally, we can adjust our `Spawn` function to move the pipes in the opposite direction of the previous.
+
+```csharp
+private void Spawn()
+{
+    GameObject pipes = Instantiate(prefab, transform.position, Quaternion.identity);
+
+    if (previousPosition.y > 0f) {
+        pipes.transform.position += Vector3.up * Random.Range(minHeight, -minVariance);
+    } else {
+        pipes.transform.position += Vector3.up * Random.Range(minVariance, maxHeight);
+    }
+
+    previousPosition = pipes.transform.position;
 }
 ```
 
