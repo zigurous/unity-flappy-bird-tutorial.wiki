@@ -71,7 +71,7 @@ private void Update()
 
 In the tutorial we spawn the pipes a random distance away from the center within a given range. The problem with random is...well it's random. You could theoretically get the same value over and over. Although this is random, it might not _feel_ random.
 
-There are a couple different ways we can handle this differently, but a simple way is to check the position of the previous pipes and always spawn the new ones in the opposite direction. This can make it _feel_ more variable, even though technically it's less random.
+There are a couple ways we can handle this differently, but a simple way is to check the position of the previous pipes and always spawn the new ones in the opposite direction. This can make it _feel_ more variable, even though technically it's less random.
 
 First, let's add a new variable to our `Spawner.cs` script to set a minimum variance value. This will ensure the pipes always spawn at least the given amount away from the center.
 
