@@ -10,6 +10,7 @@
 - [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [How do I tilt the bird up and down?](#how-do-i-tilt-the-bird-up-and-down)
 - [How can I add more variance to the pipes spawn position?](#how-can-i-add-more-variance-to-the-pipes-spawn-position)
+- [The score is not increasing when passing through pipes](#the-score-is-not-increasing-when-passing-through-pipes)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
 - [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
 
@@ -101,6 +102,27 @@ private void Spawn()
     previousPosition = pipes.transform.position;
 }
 ```
+
+---
+
+### The score is not increasing when passing through pipes
+
+There's a few possible reasons for this problem.
+
+First, make sure you have added a game object with a `BoxCollider2D` component to your Pipes prefab. The collider component needs to have the `Is Trigger` property checked on. Additionally, this game object needs to be tagged `"Scoring"`, since that is the tag the code is looking for to determine which trigger the player entered.
+
+```csharp
+private void OnTriggerEnter2D(Collider2D other)
+{
+    if (other.gameObject.CompareTag("Obstacle")) {
+        FindObjectOfType<GameManager>().GameOver();
+    } else if (other.gameObject.CompareTag("Scoring")) {
+        FindObjectOfType<GameManager>().IncreaseScore();
+    }
+}
+```
+
+As seen in this code in the `Player.cs` script, we compare the tag of the collider that was entered. The tag we use here in the code needs to exactly match the tag set in the editor, same casing, no extra spaces, etc. I've seen several times people accidentally add an extra space at the end of the tag in the editor.
 
 ---
 
