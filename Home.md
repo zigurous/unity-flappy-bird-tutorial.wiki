@@ -6,6 +6,7 @@
 
 ## FAQs
 
+- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
 - [Why not use a rigidbody for movement?](#why-not-use-a-rigidbody-for-movement)
 - [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [How do I tilt the bird up and down?](#how-do-i-tilt-the-bird-up-and-down)
@@ -13,6 +14,12 @@
 - [The score is not increasing when passing through pipes](#the-score-is-not-increasing-when-passing-through-pipes)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
 - [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
+
+---
+
+### Is the source project free to use anywhere?
+
+Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
 
 ---
 
