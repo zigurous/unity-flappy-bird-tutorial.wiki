@@ -143,7 +143,7 @@ Pipes[] pipes = FindObjectsOfType<Pipes>();
 
 The error is easily caused if you use the singular version of the function `FindObjectOfType` rather than the plural version `FindObjectsOfType`. By using the plural version, it returns an array of pipes `Pipes[]` whereas the singular version returns one instance of `Pipes`, hence the error trying to convert between the two. Make sure to use the plural version of the function.
 
-I think part of the confusion stems from "pipes" already being a plural word, even if we have a single instance of it. The `Pipes` script represent a single group of pipes, but there are multiple groups within the scene, thus we get an array of them.
+I think part of the confusion stems from "pipes" already being a plural word, even if we have a single instance of it. The `Pipes` script represent a single group of pipes, but there are multiple groups within the scene, thus we want an array of them.
 
 ---
 
