@@ -11,7 +11,7 @@
 - [How do I fix objects displaying behind the background?](#how-do-i-fix-objects-displaying-behind-the-background)
 - [How do I tilt the bird up and down?](#how-do-i-tilt-the-bird-up-and-down)
 - [How can I add more variance to the pipes spawn position?](#how-can-i-add-more-variance-to-the-pipes-spawn-position)
-- [The score is not increasing when passing through pipes](#the-score-is-not-increasing-when-passing-through-pipes)
+- [Obstacles and/or scoring zones are not being triggered](#obstacles-andor-scoring-zones-are-not-being-triggered)
 - [Error: Cannot implicitly convert type 'Pipes' to 'Pipes[]'](#error-cannot-implicitly-convert-type-pipes-to-pipes)
 - [Error: IndexOutOfRangeException: Index was outside the bounds of the array](#error-indexoutofrangeexception-index-was-outside-the-bounds-of-the-array)
 
@@ -112,19 +112,19 @@ private void Spawn()
 
 ---
 
-### The score is not increasing when passing through pipes
+### Obstacles and/or scoring zones are not being triggered
 
 There's a few possible reasons for this problem.
 
-First, make sure you have added a game object with a `BoxCollider2D` component to your Pipes prefab. The collider component needs to have the `Is Trigger` property checked on. Additionally, this game object needs to be tagged `"Scoring"`, since that is the tag the code is looking for to determine which trigger the player entered.
+First, make sure you a `BoxCollider2D` component on each of your pipes as well as the scoring zone within the prefab. Each of these collider components need to have the `Is Trigger` property checked on. Secondly, each of the pipe game objects need to be tagged `"Obstacle"` and the scoring zone `"Scoring"`. These tags are how the code determine which object was collided with and what logic to execute.
 
 ```csharp
 private void OnTriggerEnter2D(Collider2D other)
 {
     if (other.gameObject.CompareTag("Obstacle")) {
-        GameManager.Instance.GameOver();
+        // game over
     } else if (other.gameObject.CompareTag("Scoring")) {
-        GameManager.Instance.IncreaseScore();
+        // score increase
     }
 }
 ```
