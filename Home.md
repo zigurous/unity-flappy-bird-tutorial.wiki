@@ -131,7 +131,7 @@ private void OnTriggerEnter2D(Collider2D other)
 }
 ```
 
-As seen in this code in the `Player.cs` script, we compare the tag of the collider that was entered. The tag we use here in the code needs to exactly match the tag set in the editor, same casing, no extra spaces, etc. I've seen several people accidentally type an extra space at the end of the tag in the Unity editor which causes the comparison to fail because it is not an exact match.
+As seen in this code in the `Player.cs` script, we compare the tag of the collider that was entered. The tag we use here in the code needs to exactly match the tag set in the editor, same casing, no extra spaces, etc. I've seen several people accidentally type an extra space at the end of the tag in the editor which causes the comparison to fail because it is not an exact match.
 
 ---
 
