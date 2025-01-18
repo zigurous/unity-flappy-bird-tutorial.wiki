@@ -122,9 +122,9 @@ First, make sure you have added a game object with a `BoxCollider2D` component t
 private void OnTriggerEnter2D(Collider2D other)
 {
     if (other.gameObject.CompareTag("Obstacle")) {
-        FindObjectOfType<GameManager>().GameOver();
+        GameManager.Instance.GameOver();
     } else if (other.gameObject.CompareTag("Scoring")) {
-        FindObjectOfType<GameManager>().IncreaseScore();
+        GameManager.Instance.IncreaseScore();
     }
 }
 ```
