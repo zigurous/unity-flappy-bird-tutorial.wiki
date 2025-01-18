@@ -116,7 +116,9 @@ private void Spawn()
 
 There's a few possible reasons for this problem.
 
-First, make sure you a `BoxCollider2D` component on each of your pipes as well as the scoring zone within the prefab. Each of these collider components need to have the `Is Trigger` property checked on. Secondly, each of the pipe game objects need to be tagged `"Obstacle"` and the scoring zone `"Scoring"`. These tags are how the code determine which object was collided with and what logic to execute.
+First, make sure you have a `BoxCollider2D` component on each of the game objects within the `Pipes` prefab. There should be two pipe game objects and a scoring zone object. Each of these collider components need to have the `Is Trigger` property checked on.
+
+Secondly, both of the pipe game objects need to be tagged `"Obstacle"` and the scoring zone object tagged `"Scoring"`. These tags are how the code determine which object was collided with and what logic to execute.
 
 ```csharp
 private void OnTriggerEnter2D(Collider2D other)
