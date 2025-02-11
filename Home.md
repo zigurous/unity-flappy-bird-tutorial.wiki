@@ -39,7 +39,15 @@ In any game, objects are rendered in a particular order. We usually want objects
 
 The "Sorting Layer" and "Order in Layer" are properties available on the `SpriteRenderer` component. However, for this particular game, we used a 3D object for the background and ground because it was a much easier solution to create the parallax and scrolling animation. For this reason, we don't have access to those properties, so we must use the third option.
 
-Change the z-axis position on the `Transform` component for each of your objects to set the render order, with the largest value being rendered first. I set my background to 1, pipes (prefab) to 0, the ground to -1, and the player/bird to -2. It's important the player is rendered last so it always displays on top of everything.
+Change the z-axis position on the `Transform` component for each of your objects to set the render order. Here are the values I use for each of my objects:
+
+- -10: Camera
+- -2: Player / Bird
+- -1: Ground
+- 0: Pipes + Spawner
+- 1: Background
+
+As you can see, the background is the furthest away from the camera. Since the other objects are closer to the camera, they will be rendered on top of the background.
 
 You can read more about 2D sorting here: https://docs.unity3d.com/Manual/2DSorting.html
 
