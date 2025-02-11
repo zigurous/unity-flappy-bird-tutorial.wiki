@@ -47,7 +47,7 @@ Change the z-axis position on the `Transform` component for each of your objects
 - 0: Pipes + Spawner
 - 1: Background
 
-As you can see, the background is the furthest away from the camera. Since the other objects are closer to the camera, they will be rendered on top of the background.
+As you can see, the background is the furthest away from the camera therefore it will be rendered first. Since the other objects are closer to the camera, they will be rendered on top of the background. This concept is referred to as the [painter's algorithm](https://en.wikipedia.org/wiki/Painter%27s_algorithm).
 
 You can read more about 2D sorting here: https://docs.unity3d.com/Manual/2DSorting.html
 
